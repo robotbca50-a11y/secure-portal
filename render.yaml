@@ -27,7 +27,7 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    startCommand: python serve.py
+    startCommand: python manage.py migrate && python serve.py
     healthCheckPath: /login
     envVars:
       - key: PYTHON_VERSION
