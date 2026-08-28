@@ -1,0 +1,56 @@
+# Render Blueprint untuk PORTAL SMBS - deploy otomatis dari GitHub.
+#
+# Cara pakai (gratis, tanpa kartu kredit):
+#   1. Push repo ini ke GitHub.
+#   2. Di dashboard Render: New -> Blueprint -> pilih repo ini -> Apply.
+#      Render membuat otomatis: Web Service + PostgreSQL (free) + env vars.
+#   3. Buka URL https://secure-portal.onrender.com dan buat Leader pertama:
+#      ```bash
+#      # di tab Shell/Render atau lokal:
+#      python manage.py createsuperuser  # lalu jadikan is_staff & setujui via /admin
+#      ```
+#
+# CATATAN:
+#   - Filesystem Render bersifat sementara (hilang saat redeploy). Karena itu
+#     WAJIB pakai Postgres (bagian `databases` di bawah), bukan SQLite.
+#   - Ganti DJANGO_ALLOWED_HOSTS/CSRF_TRUSTED_ORIGINS bila memakai domain sendiri.
+
+databases:
+  - name: portal-db
+    databaseName: secure_portal
+    user: secure_portal
+    plan: free
+
+services:
+  - type: web
+    name: secure-portal
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python serve.py
+    healthCheckPath: /login
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "secure-portal.onrender.com"
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: "https://secure-portal.onrender.com"
+      - key: COOKIE_SECURE
+        value: "True"
+      - key: SECURE_SSL_REDIRECT
+        value: "True"
+      - key: HSTS_SECONDS
+        value: "3600"
+      - key: RATE_LIMIT_ENABLED
+        value: "True"
+      - key: RATE_LIMIT_TRUST_CF
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: portal-db
+          property: connectionString

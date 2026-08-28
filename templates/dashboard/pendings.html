@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Persetujuan Akun — Secure Portal{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block body %}
+<nav class="topbar">
+  <div class="brand"><span class="bolt" aria-hidden="true"></span><span>Secure Portal</span></div>
+  <div class="userbox">
+    <a class="link" href="{% url 'dashboard_home' %}">Dashboard</a>
+    <form method="post" action="{% url 'accounts_logout' %}">
+      {% csrf_token %}
+      <button class="btn small" type="submit">Keluar</button>
+    </form>
+  </div>
+</nav>
+
+<main class="page">
+  <h1>Persetujuan Registrasi</h1>
+  <p class="sub">Akun berikut menunggu persetujuan. Tindakan Anda dicatat dalam audit log.</p>
+
+  {% if pendings %}
+  <table class="table">
+    <thead><tr><th>Nama Lengkap</th><th>Gmail</th><th>Terdaftar</th><th>Dari IP</th><th>Aksi</th></tr></thead>
+    <tbody>
+      {% for u in pendings %}
+      <tr>
+        <td>{{ u.nama_lengkap }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.date_joined|date:"d M Y H:i" }}</td>
+        <td>{{ u.created_ip|default:"-" }}</td>
+        <td class="actions">
+          <form method="post" action="{% url 'dashboard_approve_user' u.pk %}">
+            {% csrf_token %}
+            <button class="btn small ok" type="submit">Setujui</button>
+          </form>
+          <form method="post" action="{% url 'dashboard_reject_user' u.pk %}">
+            {% csrf_token %}
+            <button class="btn small danger" type="submit">Tolak</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="alert info" role="status">Tidak ada akun yang menunggu persetujuan.</div>
+  {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}OTP Terkirim — Secure Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="shell">
+  <section class="left">
+    <div class="brand"><span class="bolt" aria-hidden="true"></span><span>Secure Portal</span></div>
+    <div class="card">
+      <h1>Kode terkirim</h1>
+      <div class="alert success" role="status">
+        Jika Gmail tersebut terdaftar, kode OTP sudah dikirim ke inbox Anda.
+      </div>
+      <p class="sub">Periksa juga folder <b>spam/promosi</b>. Kode berlaku 10 menit.</p>
+      <a class="btn" href="{% url 'accounts_verify_otp' %}">Masukkan Kode OTP</a>
+      <div class="divider"><span>atau</span></div>
+      <a class="btn ghost" href="{% url 'accounts_login' %}">Kembali ke Login</a>
+    </div>
+  </section>
+  <section class="right">
+    <div class="badge">Langkah 2 dari 3</div>
+    <h2>Verifikasi OTP.</h2>
+    <p>Setelah kode terverifikasi, Anda menentukan password baru.</p>
+  </section>
+</div>
+{% endblock %}

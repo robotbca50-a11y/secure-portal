@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Masuk — Secure Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="shell">
+  <section class="left">
+    <div class="brand">
+      <span class="bolt" aria-hidden="true"></span>
+      <span>Secure Portal</span>
+    </div>
+    <div class="card">
+      <h1>Masuk</h1>
+      <p class="sub">Akses dashboard staff internal. Wajib <b>HTTPS</b>, sesi dienkripsi, dan autentikasi diaudit.</p>
+
+      {% if error %}
+      <div class="alert error" role="alert"><strong>Gagal.</strong> {{ error }}</div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="alert error" role="alert">
+          {% for e in form.non_field_errors %}{{ e }}{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="field">
+          <label for="{{ form.username.id_for_label }}">Username / Gmail</label>
+          <input type="text" name="username" id="{{ form.username.id_for_label }}"
+                 autocomplete="username" placeholder="nama@gmail.com" required value="{{ form.username.value|default_if_none:'' }}">
+          {% for e in form.username.errors %}<small class="error-text">{{ e }}</small>{% endfor %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.password.id_for_label }}">Password</label>
+          <input type="password" name="password" id="{{ form.password.id_for_label }}"
+                 autocomplete="current-password" placeholder="Password" required>
+          {% for e in form.password.errors %}<small class="error-text">{{ e }}</small>{% endfor %}
+        </div>
+
+        <div class="row meta">
+          <label class="check"><input type="checkbox" name="remember_me" checked> Ingat saya</label>
+          <a href="{% url 'accounts_forgot_password' %}">Lupa password?</a>
+        </div>
+
+        <button class="btn" type="submit">Masuk</button>
+      </form>
+
+      <div class="divider"><span>atau</span></div>
+      <a class="btn ghost" href="{% url 'accounts_register' %}">Daftar Akun Baru</a>
+
+      <p class="footnote">Akun baru aktif setelah disetujui Leader. Semua percobaan login tercatat dalam audit log.</p>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="badge">Dashboard Authentication</div>
+    <h2>Portal akses staff yang aman.</h2>
+    <p>Login, registrasi dengan persetujuan, dan reset password dua langkah berbasis OTP — dibangun dengan praktik keamanan modern.</p>
+    <ul class="secure-list">
+      <li>Password di-hash dengan Argon2</li>
+      <li>Proteksi CSRF penuh pada semua form</li>
+      <li>Rate limiting &amp; penguncian akun</li>
+      <li>Audit log keamanan lengkap</li>
+    </ul>
+    <div class="ip"><span aria-hidden="true"></span> Koneksi dilindungi</div>
+  </section>
+</div>
+{% endblock %}

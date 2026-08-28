@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Password Diubah — Secure Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="shell">
+  <section class="left">
+    <div class="brand"><span class="bolt" aria-hidden="true"></span><span>Secure Portal</span></div>
+    <div class="card">
+      <h1>Password berhasil diubah</h1>
+      <div class="alert success" role="status">
+        Password Anda sudah diperbarui. Silakan masuk dengan password baru.
+      </div>
+      <a class="btn" href="{% url 'accounts_login' %}">Masuk Sekarang</a>
+    </div>
+  </section>
+  <section class="right">
+    <div class="badge">Selesai</div>
+    <h2>Langkah berikutnya.</h2>
+    <p>Login dengan password baru Anda.</p>
+  </section>
+</div>
+{% endblock %}

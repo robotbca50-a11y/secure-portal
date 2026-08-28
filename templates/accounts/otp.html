@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Verifikasi OTP — Secure Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="shell">
+  <section class="left">
+    <div class="brand"><span class="bolt" aria-hidden="true"></span><span>Secure Portal</span></div>
+    <div class="card">
+      <h1>Verifikasi Kode</h1>
+      <p class="sub">Masukkan kode 6 digit yang dikirim ke <b>{{ email }}</b>.</p>
+
+      {% if error %}
+      <div class="alert error" role="alert"><strong>Gagal.</strong> {{ error }}</div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="field">
+          <label for="{{ form.otp.id_for_label }}">Kode OTP</label>
+          <input type="text" name="otp" id="{{ form.otp.id_for_label }}"
+                 autocomplete="one-time-code" inputmode="numeric" maxlength="6"
+                 pattern="[0-9]{6}" placeholder="000000" required>
+          {% for e in form.otp.errors %}<small class="error-text">{{ e }}</small>{% endfor %}
+        </div>
+        <button class="btn" type="submit">Verifikasi</button>
+      </form>
+      <div class="divider"><span>atau</span></div>
+      <a class="btn ghost" href="{% url 'accounts_forgot_password' %}">Mulai ulang proses</a>
+    </div>
+  </section>
+  <section class="right">
+    <div class="badge">Langkah 2 dari 3</div>
+    <h2>Kode sekali pakai.</h2>
+    <p>OTP hanya bisa dipakai sekali, kedaluwarsa dalam 10 menit, dan dibatasi maksimal 5 percobaan.</p>
+  </section>
+</div>
+{% endblock %}

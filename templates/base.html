@@ -1,0 +1,31 @@
+{% load static %}<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{% block title %}Secure Portal{% endblock %}</title>
+<link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'css/portal.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% block body %}{% endblock %}
+<script nonce="{{ csp_nonce }}">
+/* <![CDATA[ */
+// Flip password field visibility (progressive enhancement only).
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-toggle-password]').forEach(function (icon) {
+        icon.addEventListener('click', function () {
+            var input = document.getElementById(icon.dataset.togglePassword);
+            if (!input) return;
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            icon.classList.toggle('visible', show);
+        });
+    });
+});
+/* ]]> */
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

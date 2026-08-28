@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Daftar — Secure Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="shell">
+  <section class="left">
+    <div class="brand"><span class="bolt" aria-hidden="true"></span><span>Secure Portal</span></div>
+    <div class="card">
+      <h1>Daftar Akun Staff</h1>
+      <p class="sub">Isi data dengan benar. Akun aktif setelah disetujui Leader.</p>
+
+      {% if form.non_field_errors %}
+      <div class="alert error" role="alert">
+        {% for e in form.non_field_errors %}{{ e }}{% endfor %}
+      </div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="field">
+          <label for="{{ form.first_name.id_for_label }}">Nama Lengkap</label>
+          <input type="text" name="first_name" id="{{ form.first_name.id_for_label }}"
+                 maxlength="150" placeholder="Nama lengkap" required value="{{ form.first_name.value|default_if_none:'' }}">
+          {% for e in form.first_name.errors %}<small class="error-text">{{ e }}</small>{% endfor %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.username.id_for_label }}">Gmail sebagai Username</label>
+          <input type="email" name="username" id="{{ form.username.id_for_label }}"
+                 maxlength="100" inputmode="email" autocomplete="email"
+                 placeholder="nama@gmail.com" required value="{{ form.username.value|default_if_none:'' }}">
+          {% for e in form.username.errors %}<small class="error-text">{{ e }}</small>{% endfor %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.password.id_for_label }}">Password</label>
+          <div class="input-wrap">
+            <input type="password" name="password" id="{{ form.password.id_for_label }}"
+                   minlength="12" autocomplete="new-password" placeholder="Minimal 12 karakter" required>
+            <i data-toggle-password data-toggle-password-for="{{ form.password.id_for_label }}" role="button" aria-label="Lihat password"></i>
+          </div>
+          {% for e in form.password.errors %}<small class="error-text">{{ e }}</small>{% endfor %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.confirm_password.id_for_label }}">Ulangi Password</label>
+          <div class="input-wrap">
+            <input type="password" name="confirm_password" id="{{ form.confirm_password.id_for_label }}"
+                   minlength="12" autocomplete="new-password" placeholder="Ulangi password" required>
+            <i data-toggle-password data-toggle-password-for="{{ form.confirm_password.id_for_label }}" role="button" aria-label="Lihat password"></i>
+          </div>
+          {% for e in form.confirm_password.errors %}<small class="error-text">{{ e }}</small>{% endfor %}
+        </div>
+
+        <button class="btn" type="submit">Kirim Registrasi</button>
+      </form>
+
+      <div class="divider"><span>atau</span></div>
+      <a class="btn ghost" href="{% url 'accounts_login' %}">Kembali ke Login</a>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="badge">Secure Registration</div>
+    <h2>Registrasi terkontrol.</h2>
+    <p>Akun baru tidak langsung aktif — persetujuan Leader diperlukan sebelum bisa masuk.</p>
+    <ul class="secure-list">
+      <li>Username wajib Gmail valid</li>
+      <li>Password minimal 12 karakter + validasi kekuatan</li>
+      <li>Akun menunggu persetujuan</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

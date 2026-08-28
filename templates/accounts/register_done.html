@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Terdaftar — Secure Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="shell">
+  <section class="left">
+    <div class="brand"><span class="bolt" aria-hidden="true"></span><span>Secure Portal</span></div>
+    <div class="card">
+      <h1>Registrasi terkirim</h1>
+      <div class="alert success" role="status">
+        Akun Anda berhasil didaftarkan dan kini <b>menunggu persetujuan Leader</b>.
+      </div>
+      <p class="sub">Setelah disetujui, Anda bisa masuk menggunakan Gmail dan password yang sudah dibuat.</p>
+      <a class="btn" href="{% url 'accounts_login' %}">Kembali ke Login</a>
+    </div>
+  </section>
+  <section class="right">
+    <div class="badge">Next steps</div>
+    <h2>Hubungi Leader Anda.</h2>
+    <p>Konfirmasi ke Leader atau CS Anda agar akun segera disetujui.</p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Laporan Keamanan — Secure Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="shell">
+  <section class="left">
+    <div class="brand"><span class="bolt" aria-hidden="true"></span><span>Secure Portal</span></div>
+    <div class="card">
+      <h1>Laporan Kontrol Keamanan</h1>
+      <p class="sub">Dokumentasi singkat kontrol keamanan yang diterapkan portal ini.</p>
+
+      <table class="table compact">
+        <thead><tr><th>Kontrol</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Transportasi HTTPS + HSTS</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>Hash password Argon2</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>Proteksi CSRF (token sesi)</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>Content-Security-Policy (nonce)</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>Cookie session Secure/HttpOnly/SameSite</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>Rate limiting endpoint auth</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>Penguncian akun setelah login gagal</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>OTP 6 digit (hash, 10 menit, 5x)</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>Anti account-enumeration pada login/OTP</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>Audit log keamanan</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>Persetujuan akun oleh Leader</td><td><span class="tag ok">Aktif</span></td></tr>
+          <tr><td>SQL injection (ORM, tanpa raw SQL)</td><td><span class="tag ok">Tercegah</span></td></tr>
+          <tr><td>XSS (auto-escape template + CSP)</td><td><span class="tag ok">Tercegah</span></td></tr>
+          <tr><td>Clickjacking (frame-ancestors/XFO)</td><td><span class="tag ok">Tercegah</span></td></tr>
+        </tbody>
+      </table>
+      <a class="btn ghost" href="{% url 'accounts_login' %}">Kembali ke Login</a>
+    </div>
+  </section>
+  <section class="right">
+    <div class="badge">Security Report</div>
+    <h2>Ringkasan.</h2>
+    <p>Dibangun di atas Django — framework web dengan kontrol keamanan bawaan paling lengkap.</p>
+  </section>
+</div>
+{% endblock %}

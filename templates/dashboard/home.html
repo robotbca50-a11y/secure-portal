@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Secure Portal{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block body %}
+<nav class="topbar">
+  <div class="brand"><span class="bolt" aria-hidden="true"></span><span>Secure Portal</span></div>
+  <div class="userbox">
+    <span class="dot" title="Sesi aman"></span>
+    <span>{{ request.user.nama_lengkap }}</span>
+    {% if request.user.is_staff %}
+    <a class="link" href="{% url 'dashboard_pending_users' %}">Persetujuan Akun</a>
+    {% endif %}
+    <form method="post" action="{% url 'accounts_logout' %}">
+      {% csrf_token %}
+      <button class="btn small" type="submit">Keluar</button>
+    </form>
+  </div>
+</nav>
+
+<main class="page">
+  <h1>Selamat datang, {{ request.user.nama_lengkap }}</h1>
+  <p class="sub">Sesi Anda terenkripsi dan telah diaudit. Berikut aktivitas keamanan terbaru akun Anda.</p>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Profil</h2>
+      <dl class="kv">
+        <dt>Username / Gmail</dt><dd>{{ request.user.username }}</dd>
+        <dt>Terdaftar</dt><dd>{{ request.user.date_joined|date:"d M Y H:i" }}</dd>
+        <dt>Login terakhir</dt><dd>{{ request.user.last_login|date:"d M Y H:i"|default:"-" }}</dd>
+        <dt>Status</dt><dd><span class="tag ok">Disetujui</span></dd>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <h2>Aktivitas keamanan</h2>
+      {% if recent_events %}
+      <table class="table">
+        <thead><tr><th>Waktu</th><th>Event</th><th>Detail</th></tr></thead>
+        <tbody>
+          {% for e in recent_events %}
+          <tr>
+            <td>{{ e.created_at|date:"d M H:i" }}</td>
+            <td>{{ e.get_event_type_display }}</td>
+            <td>{{ e.detail|truncatechars:40|default:"-" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>Belum ada event.</p>
+      {% endif %}
+    </section>
+  </div>
+</main>
+{% endblock %}

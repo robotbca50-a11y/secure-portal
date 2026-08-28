@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Menunggu Persetujuan — Secure Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<div class="shell">
+  <section class="left">
+    <div class="brand"><span class="bolt" aria-hidden="true"></span><span>Secure Portal</span></div>
+    <div class="card">
+      <h1>Akun belum disetujui</h1>
+      <div class="alert info" role="status">
+        Akun Anda tercatat sebagai <b>menunggu persetujuan Leader</b>. Anda belum bisa masuk.
+      </div>
+      <p class="sub">Hubungi Leader atau CS Anda untuk mempercepat persetujuan.</p>
+      <a class="btn" href="{% url 'accounts_login' %}">Kembali ke Login</a>
+    </div>
+  </section>
+</div>
+{% endblock %}
