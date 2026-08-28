@@ -60,6 +60,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "secure_portal.security.requestguard.RequestGuardMiddleware",
     "secure_portal.security.headers.SecurityHeadersMiddleware",
     "secure_portal.security.csp.CSPNonceMiddleware",
@@ -251,9 +252,16 @@ LANGUAGE_CODE = "id"
 TIME_ZONE = "Asia/Jakarta"
 USE_I18N = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+# WhiteNoise: CSS/JS disajikan sendiri oleh WSGI (waitress) saat DEBUG=False.
+# CompressedStaticFilesStorage = di-gzip + cache-control, tanpa manifest
+# ber-nama-hash (lebih sederhana & tidak membuat tes gagal bila belum collectstatic).
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
