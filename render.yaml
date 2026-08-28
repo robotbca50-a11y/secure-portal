@@ -35,9 +35,9 @@ services:
       - key: DJANGO_DEBUG
         value: "False"
       - key: DJANGO_ALLOWED_HOSTS
-        value: "secure-portal.onrender.com"
+        value: ".onrender.com"
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
-        value: "https://secure-portal.onrender.com"
+        value: "https://*.onrender.com"
       - key: COOKIE_SECURE
         value: "True"
       - key: SECURE_SSL_REDIRECT
