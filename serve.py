@@ -22,16 +22,21 @@ def main():
     threads = int(os.environ.get("THREADS", 8))
     trust_proxy = os.environ.get("TRUST_PROXY", "True") == "True"
     print(f"[serve.py] Serving on 0.0.0.0:{port} with {threads} threads (trust_proxy={trust_proxy})")
+    # waitress: pakai X-Forwarded-* dari proxy (Render/Vercel/nginx) supaya
+    # SECURE_SSL_REDIRECT & rate limit melihat skema+IP asli.
+    # Nonaktifkan (TRUST_PROXY=False) bila tanpa proxy.
+    proxy_headers = (
+        ["x-forwarded-for", "x-forwarded-proto", "x-forwarded-host", "x-forwarded-port"]
+        if trust_proxy
+        else []
+    )
     serve(
         application,
         host="0.0.0.0",
         port=port,
         threads=threads,
-        # Perlu untuk HTTPS di belakang proxy (Render/Vercel/nginx): pakai
-        # X-Forwarded-Proto/X-Forwarded-For agar SECURE_SSL_REDIRECT & rate
-        # limit mengenali skema dan IP asli. Nonaktifkan (TRUST_PROXY=False)
-        # hanya bila diakses langsung tanpa proxy.
-        trust_proxy_headers=trust_proxy,
+        trusted_proxy="*",
+        trusted_proxy_headers=proxy_headers,
     )
 
 
