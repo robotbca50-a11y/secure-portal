@@ -39,6 +39,14 @@ CSRF_TRUSTED_ORIGINS = [
     if o.strip()
 ]
 
+# Render selalu mengirim host *.onrender.com dan menamai ulang servis
+# (secure-portal-1, -2, ...). Izinkan subdomain tersebut SELALU, apa pun
+# nilai env yang diisi di dashboard, supaya deploy tidak pernah digagalkan
+# oleh ALLOWED_HOSTS. Matikan lewat env bila self-host di luar Render.
+if env("AUTO_ALLOW_ONRENDER", "True") == "True":
+    ALLOWED_HOSTS.append(".onrender.com")
+    CSRF_TRUSTED_ORIGINS.append("https://*.onrender.com")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
